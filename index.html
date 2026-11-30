@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b16">
+<title>STUDIO VID | وب‌سایت رسمی</title>
+<meta name="description" content="وب‌سایت رسمی STUDIO VID؛ معرفی پروژه‌ها، خدمات و فعالیت‌های مجموعه.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+
+:root{
+ --bg:#070b16;
+ --panel:#10192b;
+ --blue:#168cff;
+ --cyan:#57c7ff;
+ --text:#f2f7ff;
+ --muted:#9aabc4;
+ --border:rgba(95,165,255,.15);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+ background:var(--bg);color:var(--text);
+ font-family:'Vazirmatn',Tahoma,sans-serif;
+ overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+.container{width:min(1120px,91%);margin:auto}
+header{
+ position:sticky;top:0;z-index:100;
+ background:rgba(7,11,22,.86);
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--border);
+}
+nav{
+ min-height:75px;display:flex;align-items:center;
+ justify-content:space-between;gap:15px;
+}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:21px;letter-spacing:1px}
+.logo-icon{
+ width:39px;height:39px;border-radius:12px;
+ background:linear-gradient(135deg,#087cff,#54caff);
+ display:grid;place-items:center;color:white;font-size:21px;
+ box-shadow:0 0 25px #168cff55;
+}
+.logo span{color:var(--cyan)}
+.links{display:flex;gap:24px;align-items:center;font-size:13px;color:var(--muted)}
+.links a:hover{color:var(--cyan)}
+.menu{
+ display:none;background:var(--panel);border:1px solid var(--border);
+ color:white;padding:9px 13px;border-radius:10px;font-size:19px;
+}
+.hero{
+ min-height:600px;display:flex;align-items:center;
+ position:relative;overflow:hidden;
+ background:radial-gradient(ellipse at 75% 40%,#0b347044,transparent 50%);
+}
+.hero:before{
+ content:"";position:absolute;width:380px;height:380px;
+ border:1px solid #168cff20;border-radius:50%;
+ top:90px;left:-100px;box-shadow:0 0 0 55px #168cff08,0 0 0 110px #168cff05;
+}
+.hero-content{position:relative;z-index:2;max-width:730px;padding:90px 0}
+.tag{
+ display:inline-flex;align-items:center;gap:8px;
+ border:1px solid #168cff55;background:#168cff12;
+ padding:8px 15px;border-radius:30px;color:var(--cyan);
+ font-size:12px;margin-bottom:25px;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:#32e7a0;box-shadow:0 0 10px #32e7a0}
+h1{font-size:clamp(38px,7vw,72px);line-height:1.35;font-weight:900}
+h1 span{
+ background:linear-gradient(90deg,#168cff,#75d6ff);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{color:var(--muted);font-size:16px;line-height:2.2;margin:20px 0 30px;max-width:620px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+ padding:12px 23px;border-radius:12px;font-size:14px;
+ font-family:inherit;font-weight:700;display:inline-flex;
+ justify-content:center;align-items:center;transition:.25s;
+}
+.primary{background:linear-gradient(120deg,#087cff,#36b5ff);color:white;box-shadow:0 8px 30px #168cff35}
+.secondary{border:1px solid var(--border);background:#ffffff08}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.15)}
+section{padding:85px 0}
+.section-head{text-align:center;margin-bottom:45px}
+.section-head small{color:var(--cyan);font-size:12px;font-weight:700}
+.section-head h2{font-size:30px;margin:12px 0}
+.section-head p{color:var(--muted);font-size:13px}
+.about{
+ display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center;
+}
+.about h2{font-size:30px;line-height:1.7;margin-bottom:15px}
+.about h2 span{color:var(--cyan)}
+.about p{color:var(--muted);font-size:14px;line-height:2.4}
+.about-card{
+ background:linear-gradient(145deg,#13294a,#0c1424);
+ border:1px solid var(--border);border-radius:25px;
+ padding:35px;min-height:230px;display:flex;flex-direction:column;
+ justify-content:center;align-items:center;text-align:center;
+}
+.about-card strong{font-size:38px;color:var(--cyan);letter-spacing:3px}
+.about-card span{color:var(--muted);font-size:13px;margin-top:12px}
+.grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.card{
+ background:linear-gradient(145deg,#101b30,#0c1220);
+ border:1px solid var(--border);border-radius:18px;
+ padding:25px;transition:.3s;
+}
+.card:hover{transform:translateY(-6px);border-color:#168cff77;box-shadow:0 12px 35px #168cff12}
+.card-icon{
+ width:48px;height:48px;border-radius:14px;
+ background:#168cff19;color:var(--cyan);
+ display:grid;place-items:center;font-size:23px;margin-bottom:20px;
+}
+.card h3{font-size:16px;margin-bottom:12px}
+.card p{color:var(--muted);font-size:13px;line-height:2.2}
+.project{
+ min-height:170px;display:flex;flex-direction:column;justify-content:center;
+}
+.project .label{font-size:11px;color:var(--cyan);margin-bottom:10px}
+.project h3{font-size:19px}
+.project p{margin-top:10px}
+.contact{
+ text-align:center;
+ background:radial-gradient(ellipse at center,#102e5144,transparent 70%);
+ border:1px solid var(--border);border-radius:25px;padding:55px 20px;
+}
+.contact h2{font-size:28px;margin-bottom:15px}
+.contact p{color:var(--muted);font-size:13px;line-height:2.2;margin-bottom:25px}
+footer{border-top:1px solid var(--border);padding:25px 0;margin-top:50px}
+.footer-content{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.footer-content strong{color:var(--cyan)}
+@media(max-width:750px){
+ .links{
+ display:none;position:absolute;top:75px;right:0;left:0;
+ background:#0b1221;padding:22px;flex-direction:column;
+ border-bottom:1px solid var(--border);
+ }
+ .links.open{display:flex}
+ .menu{display:block}
+ .hero{min-height:520px}
+ .hero-content{padding:65px 0}
+ .about{grid-template-columns:1fr}
+ .grid{grid-template-columns:1fr}
+ section{padding:65px 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="container">
+  <nav>
+   <a class="logo" href="#home">
+    <div class="logo-icon">V</div>
+    STUDIO <span>VID</span>
+   </a>
+   <div class="links" id="links">
+    <a href="#home">خانه</a>
+    <a href="#about">درباره ما</a>
+    <a href="#services">خدمات</a>
+    <a href="#projects">پروژه‌ها</a>
+    <a href="#contact">ارتباط با ما</a>
+   </div>
+   <button class="menu" onclick="toggleMenu()" aria-label="باز کردن منو">☰</button>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="container">
+  <div class="hero-content">
+   <div class="tag"><span class="dot"></span> وب‌سایت رسمی مجموعه STUDIO VID</div>
+   <h1>ایده‌ها را به <span>تجربه دیجیتال</span> تبدیل می‌کنیم.</h1>
+   <p>
+    به STUDIO VID خوش آمدید؛
+    مجموعه‌ای با تمرکز بر خلاقیت، فناوری و توسعه محصولات دیجیتال.
+    ما برای ساختن تجربه‌های بهتر تلاش می‌کنیم.
+   </p>
+   <div class="actions">
+    <a href="#projects" class="btn primary">مشاهده پروژه‌ها ↙</a>
+    <a href="#about" class="btn secondary">بیشتر درباره ما</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="about">
+ <div class="container about">
+  <div>
+   <div class="section-head" style="text-align:right;margin-bottom:15px">
+    <small>ABOUT STUDIO VID</small>
+   </div>
+   <h2>درباره <span>STUDIO VID</span></h2>
+   <p>
+    STUDIO VID با هدف فعالیت در دنیای فناوری و محصولات دیجیتال شکل گرفته است.
+    ما به خلاقیت، کیفیت و توسعه ایده‌های جدید اهمیت می‌دهیم
+    و تلاش می‌کنیم راهکارهایی کاربردی و جذاب ارائه کنیم.
+   </p>
+  </div>
+  <div class="about-card">
+   <strong>STUDIO VID</strong>
+   <span>Creativity • Technology • Innovation</span>
+  </div>
+ </div>
+</section>
+
+<section id="services">
+ <div class="container">
+  <div class="section-head">
+   <small>WHAT WE DO</small>
+   <h2>خدمات ما</h2>
+   <p>زمینه‌های فعالیت مجموعه STUDIO VID</p>
+  </div>
+  <div class="grid">
+   <div class="card">
+    <div class="card-icon">⌘</div>
+    <h3>توسعه نرم‌افزار</h3>
+    <p>طراحی و توسعه محصولات و ابزارهای دیجیتال کاربردی.</p>
+   </div>
+   <div class="card">
+    <div class="card-icon">◇</div>
+    <h3>طراحی وب‌سایت</h3>
+    <p>ساخت تجربه‌های مدرن، زیبا و سازگار با دستگاه‌های مختلف.</p>
+   </div>
+   <div class="card">
+    <div class="card-icon">✦</div>
+    <h3>راهکارهای دیجیتال</h3>
+    <p>ارائه ایده‌ها و راهکارهای خلاقانه برای دنیای دیجیتال.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="projects">
+ <div class="container">
+  <div class="section-head">
+   <small>OUR WORK</small>
+   <h2>پروژه‌های ما</h2>
+   <p>برخی از محصولات و فعالیت‌های STUDIO VID</p>
+  </div>
+  <div class="grid">
+   <div class="card project">
+    <span class="label">DIGITAL PRODUCT</span>
+    <h3>پروژه اول</h3>
+    <p>توضیحات پروژه را از طریق مدیریت سایت اضافه کنید.</p>
+   </div>
+   <div class="card project">
+    <span class="label">SOFTWARE</span>
+    <h3>پروژه دوم</h3>
+    <p>توضیحات پروژه را از طریق مدیریت سایت اضافه کنید.</p>
+   </div>
+   <div class="card project">
+    <span class="label">WEB PROJECT</span>
+    <h3>پروژه سوم</h3>
+    <p>توضیحات پروژه را از طریق مدیریت سایت اضافه کنید.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="container">
+  <div class="contact">
+   <small style="color:var(--cyan)">GET IN TOUCH</small>
+   <h2>با ما در ارتباط باشید</h2>
+   <p>برای آشنایی بیشتر با فعالیت‌ها و اخبار STUDIO VID از شبکه‌های اجتماعی ما دیدن کنید.</p>
+   <div class="actions" style="justify-content:center">
+    <a class="btn primary" id="rubika" href="https://rubika.ir/" target="_blank" rel="noopener">روبیکا</a>
+    <a class="btn secondary" id="telegram" href="https://t.me/" target="_blank" rel="noopener">تلگرام</a>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container footer-content">
+  <span>© 2026 <strong>STUDIO VID</strong> — تمامی حقوق محفوظ است.</span>
+  <span>ساخته‌شده با خلاقیت و فناوری</span>
+ </div>
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById('links').classList.toggle('open');
+}
+document.querySelectorAll('.links a').forEach(a=>{
+ a.addEventListener('click',()=>{
+  document.getElementById('links').classList.remove('open');
+ });
+});
+</script>
+</body>
+</html>
